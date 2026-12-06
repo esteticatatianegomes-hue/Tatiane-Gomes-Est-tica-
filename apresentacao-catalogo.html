@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Tatiane Gomes Estética — Catálogo e Apresentação</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        @page {
+            size: A4 portrait;
+            margin: 0;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+        :root {
+            --primary: #0B2423;
+            --primary-light: #152D28;
+            --dourado: #B8A07A;
+            --dourado-light: #D4C3A3;
+            --dourado-gold: #C69A59;
+            --off-white: #F7F4EF;
+            --white: #FFFFFF;
+            --cinza-texto: #555552;
+            --borda: rgba(184, 160, 122, 0.3);
+            --borda-suave: rgba(11, 36, 35, 0.08);
+            --font-title: 'Cormorant Garamond', Georgia, serif;
+            --font-body: 'Montserrat', -apple-system, sans-serif;
+        }
+        body {
+            font-family: var(--font-body);
+            background: #EAE6DF;
+            color: #2B2B28;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+        .page {
+            width: 210mm;
+            height: 297mm;
+            min-height: 297mm;
+            max-height: 297mm;
+            margin: 0 auto;
+            position: relative;
+            background: var(--white);
+            overflow: hidden;
+            page-break-after: always;
+            page-break-inside: avoid;
+            display: flex;
+            flex-direction: column;
+        }
+        @media screen {
+            .page {
+                margin: 20px auto;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            }
+        }
+
+        /* --- HEADER & FOOTER PADRÃO DAS PÁGINAS --- */
+        .page-header {
+            padding: 24px 36px 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--borda);
+        }
+        .page-header .brand {
+            font-family: var(--font-title);
+            font-size: 1.3rem;
+            letter-spacing: 0.12em;
+            color: var(--primary);
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+        .page-header .brand span {
+            color: var(--dourado);
+            font-size: 0.75rem;
+            display: block;
+            letter-spacing: 0.25em;
+            font-family: var(--font-body);
+            font-weight: 500;
+        }
+        .page-header .section-tag {
+            font-size: 0.75rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--dourado);
+            font-weight: 600;
+        }
+        .page-content {
+            flex: 1;
+            padding: 28px 36px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .page-footer {
+            padding: 12px 36px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid var(--borda-suave);
+            font-size: 0.72rem;
+            color: #888882;
+        }
+        .page-footer a {
+            color: var(--dourado);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* --- TIPOGRAFIA --- */
+        h1, h2, h3, h4 {
+            font-family: var(--font-title);
+            color: var(--primary);
+            font-weight: 600;
+        }
+        .section-title {
+            font-size: 2.2rem;
+            line-height: 1.15;
+            margin-bottom: 6px;
+        }
+        .section-subtitle {
+            font-size: 0.88rem;
+            color: var(--cinza-texto);
+            margin-bottom: 20px;
+            font-weight: 400;
+        }
+        .gold-rule {
+            width: 48px;
+            height: 2px;
+            background: var(--dourado);
+            margin: 10px 0 18px;
+        }
+
+        /* ================= PÁGINA 1: CAPA ================= */
+        .cover-page {
+            background: linear-gradient(145deg, #071716 0%, #0B2423 50%, #152D28 100%);
+            color: var(--off-white);
+            padding: 48px;
+            justify-content: space-between;
+            position: relative;
+        }
+        .cover-border {
+            position: absolute;
+            top: 24px;
+            bottom: 24px;
+            left: 24px;
+            right: 24px;
+            border: 1px solid rgba(226, 183, 120, 0.4);
+            pointer-events: none;
+        }
+        .cover-inner-border {
+            position: absolute;
+            top: 28px;
+            bottom: 28px;
+            left: 28px;
+            right: 28px;
+            border: 1px solid rgba(226, 183, 120, 0.15);
+            pointer-events: none;
+        }
+        .cover-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            z-index: 2;
+        }
+        .cover-brand-logo {
+            font-family: var(--font-title);
+            font-size: 2rem;
+            letter-spacing: 0.12em;
+            color: var(--off-white);
+            text-transform: uppercase;
+        }
+        .cover-brand-logo span {
+            display: block;
+            font-family: var(--font-body);
+            font-size: 0.8rem;
+            letter-spacing: 0.35em;
+            color: var(--dourado-light);
+            font-weight: 400;
+            margin-top: 2px;
+        }
+        .cover-badge {
+            font-size: 0.72rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--dourado-light);
+            border: 1px solid rgba(226, 183, 120, 0.4);
+            padding: 6px 14px;
+            border-radius: 20px;
+        }
+        .cover-center {
+            z-index: 2;
+            margin: auto 0;
+            padding-right: 40px;
+        }
+        .cover-tagline {
+            font-size: 0.82rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--dourado);
+            margin-bottom: 14px;
+            font-weight: 600;
+        }
+        .cover-title {
+            font-family: var(--font-title);
+            font-size: 3.4rem;
+            line-height: 1.08;
+            color: #FFFFFF;
+            font-weight: 500;
+            margin-bottom: 18px;
+        }
+        .cover-title em {
+            font-style: italic;
+            color: var(--dourado-light);
+            font-weight: 400;
+        }
+        .cover-desc {
+            font-size: 1rem;
+            color: rgba(247, 244, 239, 0.85);
+            line-height: 1.6;
+            max-width: 500px;
+            font-weight: 300;
+        }
+        .cover-bottom {
+            z-index: 2;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            padding-top: 20px;
+            border-top: 1px solid rgba(226, 183, 120, 0.25);
+            font-size: 0.8rem;
+            color: rgba(247, 244, 239, 0.75);
+        }
+        .cover-bottom strong {
+            color: var(--dourado-light);
+            font-weight: 600;
+        }
+
+        /* ================= PÁGINA 2: SOBRE TATIANE ================= */
+        .sobre-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px;
+            align-items: center;
+            margin-top: 8px;
+        }
+        .sobre-img-wrap {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 12px 32px rgba(11, 36, 35, 0.12);
+            border: 1px solid var(--borda);
+            aspect-ratio: 3/4;
+            max-height: 380px;
+        }
+        .sobre-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .sobre-bio p {
+            font-size: 0.86rem;
+            color: var(--cinza-texto);
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+        .sobre-bio p strong {
+            color: var(--primary);
+            font-weight: 600;
+        }
+        .pilares-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 14px;
+            margin-top: 22px;
+        }
+        .pilar-card {
+            background: var(--off-white);
+            border: 1px solid var(--borda);
+            border-radius: 8px;
+            padding: 14px;
+            text-align: left;
+        }
+        .pilar-card h4 {
+            font-size: 1.05rem;
+            margin-bottom: 4px;
+            color: var(--primary);
+        }
+        .pilar-card p {
+            font-size: 0.76rem;
+            color: var(--cinza-texto);
+            line-height: 1.45;
+        }
+
+        /* ================= PÁGINA 3: SLIM ONE ================= */
+        .slim-banner {
+            background: linear-gradient(135deg, #0B2423 0%, #152D28 100%);
+            color: var(--off-white);
+            border-radius: 10px;
+            padding: 22px 24px;
+            margin-bottom: 22px;
+            border: 1px solid var(--borda);
+        }
+        .slim-banner-badge {
+            display: inline-block;
+            font-size: 0.7rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--dourado-light);
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+        .slim-banner h2 {
+            color: #FFFFFF;
+            font-size: 2rem;
+            margin-bottom: 8px;
+        }
+        .slim-banner p {
+            font-size: 0.86rem;
+            color: rgba(247, 244, 239, 0.9);
+            line-height: 1.55;
+        }
+        .etapas-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+        .etapa-item {
+            background: #FFFFFF;
+            border: 1px solid var(--borda-suave);
+            border-left: 3px solid var(--dourado);
+            border-radius: 6px;
+            padding: 12px 14px;
+        }
+        .etapa-num {
+            font-family: var(--font-title);
+            font-size: 1.15rem;
+            color: var(--dourado);
+            font-weight: 700;
+            display: inline-block;
+            margin-right: 6px;
+        }
+        .etapa-item h4 {
+            display: inline;
+            font-size: 0.95rem;
+            color: var(--primary);
+        }
+        .etapa-item p {
+            font-size: 0.77rem;
+            color: var(--cinza-texto);
+            margin-top: 4px;
+            line-height: 1.45;
+        }
+        .slim-results-strip {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            align-items: center;
+        }
+        .result-box {
+            background: var(--off-white);
+            border: 1px solid var(--borda);
+            border-radius: 8px;
+            overflow: hidden;
+            text-align: center;
+            box-shadow: 0 4px 16px rgba(11,36,35,0.05);
+        }
+        .result-box img {
+            width: 100%;
+            height: 155px;
+            object-fit: contain;
+            background: #FFFFFF;
+            display: block;
+        }
+        .result-box span {
+            display: block;
+            padding: 6px;
+            font-size: 0.72rem;
+            color: var(--dourado);
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        /* ================= PÁGINAS 4 E 5: CARDS DE TRATAMENTOS ================= */
+        .treat-cards-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+        }
+        .treat-card {
+            background: var(--white);
+            border: 1px solid var(--borda-suave);
+            border-radius: 8px;
+            padding: 12px 16px;
+            border-left: 4px solid var(--primary);
+            box-shadow: 0 2px 8px rgba(11,36,35,0.03);
+        }
+        .treat-card.highlight {
+            border-left-color: var(--dourado);
+            background: #FCFAF7;
+        }
+        .treat-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 4px;
+        }
+        .treat-card h4 {
+            font-size: 1.15rem;
+            color: var(--primary);
+            letter-spacing: 0.02em;
+        }
+        .treat-badge {
+            font-size: 0.65rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--dourado);
+            font-weight: 600;
+        }
+        .treat-card p {
+            font-size: 0.79rem;
+            color: var(--cinza-texto);
+            line-height: 1.48;
+        }
+
+        /* ================= PÁGINA 6: CONTATO E CONTRACAPA ================= */
+        .back-page {
+            background: linear-gradient(150deg, #071716 0%, #0B2423 55%, #152D28 100%);
+            color: var(--off-white);
+            padding: 48px;
+            justify-content: space-between;
+            position: relative;
+        }
+        .back-border {
+            position: absolute;
+            top: 24px;
+            bottom: 24px;
+            left: 24px;
+            right: 24px;
+            border: 1px solid rgba(226, 183, 120, 0.4);
+            pointer-events: none;
+        }
+        .back-top {
+            z-index: 2;
+            text-align: center;
+            margin-top: 10px;
+        }
+        .back-top h2 {
+            font-family: var(--font-title);
+            font-size: 2.8rem;
+            color: #FFFFFF;
+            line-height: 1.15;
+            margin-bottom: 10px;
+        }
+        .back-top h2 em {
+            color: var(--dourado-light);
+            font-style: italic;
+        }
+        .back-top p {
+            font-size: 0.95rem;
+            color: rgba(247, 244, 239, 0.85);
+            max-width: 480px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        .contact-cards-grid {
+            z-index: 2;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin: 28px 0;
+        }
+        .contact-box {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(226, 183, 120, 0.3);
+            border-radius: 10px;
+            padding: 18px 20px;
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+        }
+        .contact-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--dourado);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .contact-icon svg {
+            width: 18px;
+            height: 18px;
+            fill: #0B2423;
+        }
+        .contact-box h5 {
+            font-family: var(--font-body);
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: var(--dourado-light);
+            margin-bottom: 4px;
+        }
+        .contact-box p {
+            font-size: 0.92rem;
+            color: #FFFFFF;
+            font-weight: 500;
+            line-height: 1.35;
+        }
+        .contact-box a {
+            color: #FFFFFF;
+            text-decoration: none;
+        }
+        .back-cta {
+            z-index: 2;
+            text-align: center;
+            background: rgba(184, 160, 122, 0.12);
+            border: 1px solid rgba(184, 160, 122, 0.35);
+            border-radius: 12px;
+            padding: 22px;
+        }
+        .back-cta h3 {
+            font-size: 1.7rem;
+            color: var(--dourado-light);
+            margin-bottom: 6px;
+        }
+        .back-cta p {
+            font-size: 0.85rem;
+            color: rgba(247, 244, 239, 0.85);
+            margin-bottom: 14px;
+        }
+        .btn-gold {
+            display: inline-block;
+            background: linear-gradient(135deg, #D4C3A3 0%, #B8A07A 100%);
+            color: #0B2423;
+            font-family: var(--font-body);
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            padding: 12px 28px;
+            border-radius: 4px;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .back-footer {
+            z-index: 2;
+            text-align: center;
+            font-size: 0.72rem;
+            color: rgba(247, 244, 239, 0.5);
+            padding-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ================= PÁGINA 1: CAPA ================= -->
+    <div class="page cover-page">
+        <div class="cover-border"></div>
+        <div class="cover-inner-border"></div>
+
+        <div class="cover-top">
+            <div class="cover-brand-logo">
+                Tatiane Gomes
+                <span>ESTÉTICA INTEGRATIVA</span>
+            </div>
+            <div class="cover-badge">APRESENTAÇÃO EXCLUSIVA</div>
+        </div>
+
+        <div class="cover-center">
+            <div class="cover-tagline">GUIA DE TRATAMENTOS E PROTOCOLOS</div>
+            <h1 class="cover-title">Uma estética que<br>enxerga você <em>por inteiro.</em></h1>
+            <p class="cover-desc">Cuidado facial e corporal de alta performance, unindo tecnologia de ponta, técnicas manuais precisas e estratégias individualizadas desenhadas para os seus objetivos.</p>
+        </div>
+
+        <div class="cover-bottom">
+            <div>
+                <strong>Tatiane Gomes</strong> — Saúde Estética & Cosmetologia
+            </div>
+            <div>
+                Santo Amaro — São Paulo, SP
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= PÁGINA 2: SOBRE MIM ================= -->
+    <div class="page">
+        <div class="page-header">
+            <div class="brand">Tatiane Gomes <span>ESTÉTICA</span></div>
+            <div class="section-tag">SOBRE A PROFISSIONAL</div>
+        </div>
+
+        <div class="page-content">
+            <div>
+                <span class="page-header.section-tag" style="color:var(--dourado); font-size:0.75rem; letter-spacing:0.18em; font-weight:600;">FILOSOFIA CLÍNICA</span>
+                <h2 class="section-title">Por trás de cada tratamento,<br>existe um olhar individual.</h2>
+                <div class="gold-rule"></div>
+
+                <div class="sobre-grid">
+                    <div class="sobre-img-wrap">
+                        <img src="tatiane-1.jpg" alt="Tatiane Gomes — Especialista em Estética">
+                    </div>
+                    <div class="sobre-bio">
+                        <p>Sou <strong>Tatiane Gomes</strong>, especialista em estética e pós-graduada em Saúde Estética e Cosmetologia. Minha atuação clínica é fundamentada na certeza de que nenhum corpo ou pele responde a fórmulas prontas ou receitas padronizadas.</p>
+                        <p>Ao longo da minha trajetória, consolidei um atendimento focado na <strong>estética integrativa</strong>: entendemos os hábitos, a fisiologia e o histórico da paciente antes de indicar qualquer procedimento.</p>
+                        <p>Mais do que aplicar tecnologias, meu compromisso é traçar a estratégia correta, executar cada sessão com rigor técnico e acompanhar de perto a evolução da sua silhueta e da qualidade da sua pele.</p>
+                    </div>
+                </div>
+
+                <div class="pilares-grid">
+                    <div class="pilar-card">
+                        <h4>01. Avaliação Clínica</h4>
+                        <p>Investigação cuidadosa da pele, tecido adiposo e objetivos antes de qualquer conduta.</p>
+                    </div>
+                    <div class="pilar-card">
+                        <h4>02. Tecnologia & Toque</h4>
+                        <p>Harmonia entre aparelhos de alta precisão e manobras manuais de remodelação.</p>
+                    </div>
+                    <div class="pilar-card">
+                        <h4>03. Acompanhamento</h4>
+                        <p>Suporte contínuo e monitoramento da resposta biológica em cada etapa do plano.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="page-footer">
+            <span>Tatiane Gomes Estética — Apresentação Institucional</span>
+            <a href="https://wa.me/5511957739880" target="_blank">Agendar Avaliação via WhatsApp</a>
+        </div>
+    </div>
+
+    <!-- ================= PÁGINA 3: SLIM ONE ================= -->
+    <div class="page">
+        <div class="page-header">
+            <div class="brand">Tatiane Gomes <span>ESTÉTICA</span></div>
+            <div class="section-tag">MÉTODO SLIM ONE</div>
+        </div>
+
+        <div class="page-content">
+            <div>
+                <div class="slim-banner">
+                    <span class="slim-banner-badge">CARRO-CHEFE CORPORAL</span>
+                    <h2>Método Slim One</h2>
+                    <p>Uma estratégia exclusiva de Harmonização Corporal desenhada para mulheres que, mesmo com dieta equilibrada e exercícios regulares, convivem com áreas de gordura localizada resistente. Combina Criolipólise avançada, suporte metabólico e retornos de acompanhamento.</p>
+                </div>
+
+                <h3 style="font-size:1.4rem; margin-bottom:10px; color:var(--primary);">As 4 Etapas do Tratamento</h3>
+                <div class="etapas-list">
+                    <div class="etapa-item">
+                        <span class="etapa-num">01</span><h4>Avaliação e Mapeamento</h4>
+                        <p>Mapeamento detalhado das áreas de gordura, histórico e definição de metas reais.</p>
+                    </div>
+                    <div class="etapa-item">
+                        <span class="etapa-num">02</span><h4>Preparo Metabólico</h4>
+                        <p>Estímulo celular prévio para potencializar a quebra e eliminação dos lipídios.</p>
+                    </div>
+                    <div class="etapa-item">
+                        <span class="etapa-num">03</span><h4>Aplicação da Criolipólise</h4>
+                        <p>Resfriamento controlado e direcionado que induz a apoptose das células de gordura.</p>
+                    </div>
+                    <div class="etapa-item">
+                        <span class="etapa-num">04</span><h4>Retornos & Remodelação</h4>
+                        <p>Sessões de acompanhamento pós-crio para acelerar drenagem e refinar os contornos.</p>
+                    </div>
+                </div>
+
+                <h3 style="font-size:1.25rem; margin-bottom:8px; color:var(--primary);">Resultados Reais Documentados</h3>
+                <div class="slim-results-strip">
+                    <div class="result-box">
+                        <img src="resultado-slim1.jpg" alt="Antes e Depois Slim One">
+                        <span>Redução de Medidas & Contorno</span>
+                    </div>
+                    <div class="result-box">
+                        <img src="resultado-slim5.jpg" alt="Antes e Depois Slim One">
+                        <span>Alinhamento de Silhueta Abdominal</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="page-footer">
+            <span>Resultados podem variar individualmente • Registros de pacientes reais</span>
+            <a href="https://wa.me/5511957739880" target="_blank">Consultar Indicação do Slim One</a>
+        </div>
+    </div>
+
+    <!-- ================= PÁGINA 4: TRATAMENTOS CORPORAIS ================= -->
+    <div class="page">
+        <div class="page-header">
+            <div class="brand">Tatiane Gomes <span>ESTÉTICA</span></div>
+            <div class="section-tag">TRATAMENTOS CORPORAIS</div>
+        </div>
+
+        <div class="page-content">
+            <div>
+                <span style="color:var(--dourado); font-size:0.75rem; letter-spacing:0.18em; font-weight:600;">ESCULTURA & CONTORNO</span>
+                <h2 class="section-title">Protocolos Corporais Avançados</h2>
+                <p class="section-subtitle">Soluções direcionadas para queixas específicas de gordura, celulite, tônus e retenção.</p>
+                <div class="gold-rule"></div>
+
+                <div class="treat-cards-grid">
+                    <div class="treat-card highlight">
+                        <div class="treat-card-top">
+                            <h4>GORDURA LOCALIZADA</h4>
+                            <span class="treat-badge">MÉTODO SLIM ONE</span>
+                        </div>
+                        <p>Aquela gordura que insiste em permanecer mesmo com alimentação equilibrada e atividade física merece uma estratégia específica. O Método Slim One combina Criolipólise, tecnologias complementares e técnicas de remodelação corporal para atuar nas áreas resistentes, reduzir medidas e valorizar o contorno da silhueta.</p>
+                    </div>
+
+                    <div class="treat-card">
+                        <div class="treat-card-top">
+                            <h4>CELULITE</h4>
+                            <span class="treat-badge">TEXTURA CUTÂNEA</span>
+                        </div>
+                        <p>As ondulações, irregularidades e o aspecto de casca de laranja podem comprometer a aparência da pele e do contorno. Os protocolos combinam tecnologias e técnicas manuais para melhorar a textura cutânea, suavizar o aspecto irregular e favorecer uma pele mais uniforme, direcionados ao grau e tecido.</p>
+                    </div>
+
+                    <div class="treat-card">
+                        <div class="treat-card-top">
+                            <h4>FLACIDEZ</h4>
+                            <span class="treat-badge">ESTÍMULO DE COLÁGENO</span>
+                        </div>
+                        <p>A perda de firmeza deixa a pele com aspecto frouxo, mesmo com medidas adequadas. Os tratamentos combinam tecnologias de estímulo tecidual e recursos estéticos para restaurar a firmeza, a sustentação e a densidade da pele, considerando a região e necessidades de cada corpo.</p>
+                    </div>
+
+                    <div class="treat-card">
+                        <div class="treat-card-top">
+                            <h4>DIÁSTASE ABDOMINAL</h4>
+                            <span class="treat-badge">CUIDADO PÓS-PARTO</span>
+                        </div>
+                        <p>O abdômen pode apresentar alterações após a gestação ou oscilações de peso, com afastamento dos músculos retos abdominais. O primeiro passo é identificar as características da região para planejar cuidados estéticos complementares que favoreçam o contorno e a firmeza.</p>
+                    </div>
+
+                    <div class="treat-card">
+                        <div class="treat-card-top">
+                            <h4>DETOX CORPORAL</h4>
+                            <span class="treat-badge">DESINCHAÇO & LEVEZA</span>
+                        </div>
+                        <p>Inchaço, retenção de líquidos e sensação de peso comprometem o conforto e a definição. O Detox Corporal combina manobras manuais, estímulos circulatórios e recursos estéticos para favorecer a redução do inchaço, proporcionar leveza e preparar o tecido para remodelação.</p>
+                    </div>
+
+                    <div class="treat-card">
+                        <div class="treat-card-top">
+                            <h4>MASSAGENS & VENTOSATERAPIA</h4>
+                            <span class="treat-badge">MOBILIZAÇÃO TECIDUAL</span>
+                        </div>
+                        <p>Desde a precisão da drenagem linfática ao vigor das manobras modeladoras e à pressão negativa da ventosaterapia. Atuam na circulação sanguínea, desfazem tensões, liberam aderências da fáscia e afinam as curvas corporais com alto bem-estar.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="page-footer">
+            <span>Planejamento definido após avaliação presencial</span>
+            <a href="https://wa.me/5511957739880" target="_blank">Tirar Dúvidas sobre Tratamentos Corporais</a>
+        </div>
+    </div>
+
+    <!-- ================= PÁGINA 5: TRATAMENTOS FACIAIS ================= -->
+    <div class="page">
+        <div class="page-header">
+            <div class="brand">Tatiane Gomes <span>ESTÉTICA</span></div>
+            <div class="section-tag">TRATAMENTOS FACIAIS</div>
+        </div>
+
+        <div class="page-content">
+            <div>
+                <span style="color:var(--dourado); font-size:0.75rem; letter-spacing:0.18em; font-weight:600;">SAÚDE DA PELE & REJUVENESCIMENTO</span>
+                <h2 class="section-title">Protocolos Faciais de Alta Performance</h2>
+                <p class="section-subtitle">Tecnologia, renovação celular e dermocosméticos avançados para uma pele luminosa e uniforme.</p>
+                <div class="gold-rule"></div>
+
+                <div class="treat-cards-grid">
+                    <div class="treat-card highlight">
+                        <div class="treat-card-top">
+                            <h4>LIMPEZA DE PELE PROFUNDA</h4>
+                            <span class="treat-badge">HIGIENIZAÇÃO & DETOX</span>
+                        </div>
+                        <p>Uma pele bonita começa com cuidados que vão além da higienização diária. Promove limpeza profunda com extração delicada de cravos e miliuns, vapor de ozônio, dermocosméticos de alta performance, alta frequência e fotobiomodulação para cuidar, renovar e uniformizar a pele.</p>
+                    </div>
+
+                    <div class="treat-card">
+                        <div class="treat-card-top">
+                            <h4>MICROAGULHAMENTO</h4>
+                            <span class="treat-badge">INDUÇÃO DE COLÁGENO</span>
+                        </div>
+                        <p>Marcas, textura irregular e perda de viço comprometem a qualidade dérmica. O microagulhamento utiliza estímulos controlados para favorecer a renovação cutânea e estimular a produção abundante de colágeno, refinando a textura, suavizando marcas e devolvendo viço.</p>
+                    </div>
+
+                    <div class="treat-card">
+                        <div class="treat-card-top">
+                            <h4>PEELINGS QUÍMICOS</h4>
+                            <span class="treat-badge">RENOVAÇÃO & CLAREAMENTO</span>
+                        </div>
+                        <p>Manchas solares, melasma e acúmulo de células mortas deixam a pele opaca. Os peelings promovem renovação celular por meio de ativos específicos selecionados para cada caso, auxiliando na uniformização do tom, no clareamento e na recuperação do brilho natural.</p>
+                    </div>
+
+                    <div class="treat-card">
+                        <div class="treat-card-top">
+                            <h4>REVITALIZAÇÃO FACIAL</h4>
+                            <span class="treat-badge">HIDRATAÇÃO INTENSA</span>
+                        </div>
+                        <p>Pele opaca, desidratada e sem luminosidade precisa de resgate de viço. Combina infusão de ativos antioxidantes, vitaminas e recursos estéticos para melhorar a hidratação, proporcionar viço e devolver à face uma aparência descansada, macia e radiante.</p>
+                    </div>
+
+                    <div class="treat-card">
+                        <div class="treat-card-top">
+                            <h4>LASER DE THULIUM</h4>
+                            <span class="treat-badge">ALTA TECNOLOGIA SUB-ABLATIVA</span>
+                        </div>
+                        <p>Tecnologia avançada de renovação cutânea que atua diretamente na melhora da textura, na aparência de poros dilatados e na uniformização global da pele, com rápida recuperação e parâmetros ajustados rigorosamente após avaliação clínica.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="page-footer">
+            <span>Parâmetros e dermocosméticos personalizados para o seu fototipo</span>
+            <a href="https://wa.me/5511957739880" target="_blank">Agendar Avaliação Facial</a>
+        </div>
+    </div>
+
+    <!-- ================= PÁGINA 6: CONTRACAPA & CONTATO ================= -->
+    <div class="page back-page">
+        <div class="back-border"></div>
+
+        <div class="back-top">
+            <div class="cover-tagline" style="color:var(--dourado-light); letter-spacing:0.25em;">CUIDADO INTEGRATIVO</div>
+            <h2>Pronta para viver a sua<br><em>melhor transformação?</em></h2>
+            <p>O primeiro passo não é o procedimento. É entender você, escutar seus objetivos e traçar um planejamento seguro e eficiente.</p>
+        </div>
+
+        <div class="contact-cards-grid">
+            <div class="contact-box">
+                <div class="contact-icon">
+                    <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.455L0 24zm6.49-3.238l.382.227c1.543.917 3.25 1.4 5.01 1.41h.007c5.626 0 10.203-4.574 10.207-10.201.002-2.727-1.059-5.291-2.99-7.225C17.221 3.24 14.66 2.18 11.993 2.18c-5.636 0-10.21 4.574-10.215 10.203-.001 1.848.497 3.654 1.442 5.233l.251.417-1.006 3.675 3.766-.988z"/></svg>
+                </div>
+                <div>
+                    <h5>WhatsApp Direto</h5>
+                    <p><a href="https://wa.me/5511957739880" target="_blank">(11) 95773-9880</a></p>
+                    <span style="font-size:0.75rem; color:rgba(247,244,239,0.65);">Atendimento e agendamentos</span>
+                </div>
+            </div>
+
+            <div class="contact-box">
+                <div class="contact-icon">
+                    <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                </div>
+                <div>
+                    <h5>Instagram Oficial</h5>
+                    <p><a href="https://www.instagram.com/tatianegomes_estetica" target="_blank">@tatianegomes_estetica</a></p>
+                    <span style="font-size:0.75rem; color:rgba(247,244,239,0.65);">Dicas, bastidores e rotina</span>
+                </div>
+            </div>
+
+            <div class="contact-box">
+                <div class="contact-icon">
+                    <svg viewBox="0 0 24 24"><path d="M12 0c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm1 16.884v-1.681c2.18-.328 3.738-1.777 3.738-3.696 0-1.89-1.528-3.328-3.738-3.666v-1.921c1.235.295 2.148 1.157 2.378 2.278h1.72c-.274-1.996-1.879-3.565-4.098-3.879v-2.319h-2v2.318c-2.272.314-3.921 1.93-3.921 3.921 0 1.939 1.583 3.42 3.921 3.737v1.894c-1.341-.318-2.316-1.272-2.529-2.525h-1.722c.247 2.179 1.954 3.864 4.251 4.195v2.325h2v-2.324zm-2-7.234c-1.164-.207-1.921-.861-1.921-1.802 0-.962.793-1.637 1.921-1.839v3.641zm2 3.418v3.639c1.246-.226 2.015-.929 2.015-1.878 0-.979-.809-1.611-2.015-1.761z"/></svg>
+                </div>
+                <div>
+                    <h5>Galeria de Antes e Depois</h5>
+                    <p><a href="https://esteticatatianegomes-hue.github.io/Tatiane-Gomes-Est-tica-/" target="_blank">Ver Resultados no Site</a></p>
+                    <span style="font-size:0.75rem; color:rgba(247,244,239,0.65);">Casos clínicos e depoimentos</span>
+                </div>
+            </div>
+
+            <div class="contact-box">
+                <div class="contact-icon">
+                    <svg viewBox="0 0 24 24"><path d="M12 0c-4.198 0-8 3.403-8 7.602 0 4.198 3.469 9.21 8 16.398 4.531-7.188 8-12.2 8-16.398 0-4.199-3.801-7.602-8-7.602zm0 11c-1.657 0-3-1.343-3-3s1.343-3 3-3 3 1.343 3 3-1.343 3-3 3z"/></svg>
+                </div>
+                <div>
+                    <h5>Localização</h5>
+                    <p>Santo Amaro</p>
+                    <span style="font-size:0.75rem; color:rgba(247,244,239,0.65);">São Paulo — SP</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="back-cta">
+            <h3>Agende sua Avaliação Presencial</h3>
+            <p>Converse diretamente com Tatiane Gomes e receba um plano sob medida para o seu corpo e sua pele.</p>
+            <a href="https://wa.me/5511957739880?text=Ol%C3%A1%2C%20Tatiane%21%20Gostaria%20de%20agendar%20minha%20avalia%C3%A7%C3%A3o%20ap%C3%B3s%20ver%20o%20cat%C3%A1logo." class="btn-gold" target="_blank">Falar no WhatsApp Agora</a>
+        </div>
+
+        <div class="back-footer">
+            <p>© 2026 Tatiane Gomes Estética Integrativa. Todos os direitos reservados.</p>
+        </div>
+    </div>
+
+</body>
+</html>
