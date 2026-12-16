@@ -210,6 +210,7 @@ p { font-size: 1.05rem; color: var(--cinza-texto); }
     transition: color var(--transition), border-color var(--transition);
 }
 @media (max-width: 1180px) {
+    .nav-inner { gap: 20px; }
     .nav-links { gap: 16px; }
     .nav-links a { font-size: 0.7rem; }
 }
@@ -381,7 +382,7 @@ p { font-size: 1.05rem; color: var(--cinza-texto); }
     will-change: transform;
 }
 .carousel-slide {
-    flex: 0 0 100%;
+    flex: 0 0 auto;
     min-width: 0;
 }
 .carousel-controls {
@@ -557,10 +558,16 @@ p { font-size: 1.05rem; color: var(--cinza-texto); }
     overflow: hidden;
     max-height: 420px; /* teto equilibrado no desktop */
 }
+.editorial-img picture {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
 .editorial-img img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center 28%;
     transition: transform 500ms ease;
 }
 .editorial-img:hover img { transform: scale(1.02); }
@@ -634,7 +641,8 @@ p { font-size: 1.05rem; color: var(--cinza-texto); }
     justify-self: end;
     width: 100%;
 }
-.hero-img img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.hero-img picture { display: block; width: 100%; height: 100%; }
+.hero-img img { width: 100%; height: 100%; object-fit: cover; object-position: center 14%; }
 
 /* --- CTA FINAL --- */
 .cta-section {
@@ -728,16 +736,18 @@ p { font-size: 1.05rem; color: var(--cinza-texto); }
     .hero-content { padding-bottom: 48px; order: 1; }
     .hero-img {
         order: 2;
-        aspect-ratio: 3/2;
-        max-height: none;
+        aspect-ratio: 4/5;
+        max-height: 460px;
         width: 100%;
         justify-self: stretch;
     }
+    .hero-img img { object-position: center 50%; }
     .hero-buttons { flex-direction: column; }
     .hero-buttons .btn { width: 100%; }
 
     /* Imagens editoriais */
-    .editorial-img { max-height: 320px; }
+    .editorial-img { max-height: 440px; }
+    .editorial-img img { object-position: center 34%; }
 
     /* Two-col */
     .two-col { grid-template-columns: 1fr; gap: 32px; }

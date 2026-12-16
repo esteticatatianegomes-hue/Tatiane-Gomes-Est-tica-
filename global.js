@@ -156,13 +156,15 @@
         function applyWidths() {
             var w = slideW();
             slides.forEach(function (s) {
-                s.style.width    = w + 'px';
+                s.style.width      = w + 'px';
+                s.style.flex       = '0 0 ' + w + 'px';
                 s.style.flexShrink = '0';
             });
         }
 
         /* ---- navigate ---- */
         function goTo(slideIndex) {
+            applyWidths();
             currentIdx = Math.max(0, Math.min(slideIndex, maxIdx()));
             var offset = currentIdx * (slideW() + slideGap());
             track.style.transform = 'translateX(-' + offset + 'px)';
@@ -232,6 +234,15 @@
         /* ---- init ---- */
         applyWidths();
         goTo(0);
+        window.addEventListener('load', function () {
+            goTo(currentIdx);
+        });
+        if ('ResizeObserver' in window && (wrap || outer)) {
+            var ro = new ResizeObserver(function () {
+                goTo(currentIdx);
+            });
+            ro.observe(wrap || outer);
+        }
     }
 
     window.initCarousel = initCarousel;

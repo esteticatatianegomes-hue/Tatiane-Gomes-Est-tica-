@@ -808,7 +808,8 @@ img:hover {
 
 /* Impede que o hero da Slim One fique enorme no desktop */
 .hero .headline { font-size: clamp(2rem, 4.5vw, 3.6rem); }
-.hero-image img { max-height: 560px; object-fit: cover; }
+.hero-image picture, .sobre-img picture { display: block; width: 100%; }
+.hero-image img { max-height: 560px; object-fit: cover; object-position: center 15%; }
 
 /* Slim One hero mobile: imagem abaixo do texto, não gigante */
 @media (max-width: 767px) {
@@ -816,7 +817,7 @@ img:hover {
     .hero-grid { flex-direction: column; gap: 0; }
     .hero-text { width: 100%; padding-bottom: 40px; }
     .hero-image { width: 100%; display: block; }
-    .hero-image img { aspect-ratio: 3/2; max-height: none; width: 100%; }
+    .hero-image img { aspect-ratio: 4/5; max-height: 460px; width: 100%; object-fit: cover; object-position: center 50%; }
     .hero .headline { font-size: clamp(1.8rem, 7vw, 2.6rem); }
 }
 
@@ -834,7 +835,7 @@ img:hover {
     .slim-one-text, .slim-one-image { width: 100%; }
     .sobre-grid { flex-direction: column-reverse; gap: 32px; }
     .sobre-img, .sobre-text { width: 100%; }
-    .sobre-img img { max-height: 320px; object-fit: cover; }
+    .sobre-img img { aspect-ratio: 4/5; max-height: 440px; width: 100%; object-fit: cover; object-position: center 48%; }
     .trat-card .btn { width: auto; }
 }
 

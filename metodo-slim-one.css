@@ -199,7 +199,7 @@
     background: radial-gradient(circle at 80% 25%, rgba(184, 160, 122, 0.11) 0%, transparent 55%),
                 linear-gradient(155deg, var(--so-green) 0%, var(--so-green-deep) 100%);
     color: var(--so-offwhite);
-    padding: 84px 0 96px;
+    padding: 56px 0 68px;
     position: relative;
     overflow: hidden;
 }
@@ -267,11 +267,17 @@
     background: var(--so-green-deep);
 }
 
+.so-hero-frame picture {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
 .so-hero-frame img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center top;
+    object-position: center 15%;
     will-change: transform;
 }
 
@@ -704,7 +710,7 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center top;
+    object-position: center 22%;
 }
 
 .so-about-text p {
@@ -1291,5 +1297,8 @@
     }
     .so-hero-frame {
         aspect-ratio: 4 / 4.4;
+    }
+    .so-hero-frame img {
+        object-position: center 48%;
     }
 }
